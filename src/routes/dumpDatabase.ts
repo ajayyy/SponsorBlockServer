@@ -33,7 +33,7 @@ const licenseHeader = `<p>The API and database follow <a href="https://creativec
 const tables = config?.dumpDatabase?.tables ?? [];
 const MILLISECONDS_BETWEEN_DUMPS = config?.dumpDatabase?.minTimeBetweenMs ?? ONE_MINUTE;
 export const appExportPath = config?.dumpDatabase?.appExportPath ?? "./docker/database-export";
-const tableNames = tables.map(table => table.name);
+const tableNames = tables.map(table => table.label || table.name);
 
 const credentials: ExecOptions = {
     env: {
