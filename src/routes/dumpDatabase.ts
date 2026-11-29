@@ -225,6 +225,7 @@ function updateQueueTime(): void {
 async function queueDump(): Promise<void> {
     if (updateQueued && !updateRunning) {
         const startTime = Date.now();
+        Logger.info(`Queuing database dump`);
         updateRunning = true;
 
         try {
@@ -256,6 +257,8 @@ async function queueDump(): Promise<void> {
                     tableName: table.label ?? table.name,
                 });
             }
+
+            Logger.info(`Finished generating database dump`);
             latestDumpFiles = [...dumpFiles];
 
             lastUpdate = startTime;

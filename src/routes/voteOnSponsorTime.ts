@@ -66,7 +66,7 @@ async function updateSegmentVideoDuration(UUID: SegmentUUID) {
     }
     const apiVideoDuration = apiVideoDetails?.duration as VideoDuration;
     if (videoDurationChanged(videoDuration, apiVideoDuration)) {
-        Logger.info(`Video duration changed for ${videoID} from ${videoDuration} to ${apiVideoDuration}`);
+        Logger.debug(`Video duration changed for ${videoID} from ${videoDuration} to ${apiVideoDuration}`);
         await db.prepare("run", `UPDATE "sponsorTimes" SET "videoDuration" = ? WHERE "UUID" = ?`, [apiVideoDuration, UUID]);
     }
 }
@@ -92,7 +92,7 @@ async function checkVideoDuration(UUID: SegmentUUID) {
     [videoID, service]) as {videoDuration: VideoDuration, UUID: SegmentUUID, timeSubmitted: number};
 
     if (latestSubmission && videoDurationChanged(latestSubmission.videoDuration, apiVideoDuration)) {
-        Logger.info(`Video duration changed for ${videoID} from ${latestSubmission.videoDuration} to ${apiVideoDuration}`);
+        Logger.debug(`Video duration changed for ${videoID} from ${latestSubmission.videoDuration} to ${apiVideoDuration}`);
         await db.prepare("run", `UPDATE "sponsorTimes" SET "hidden" = 1
             WHERE "videoID" = ? AND "service" = ? AND "timeSubmitted" <= ?
             AND "hidden" = 0 AND "shadowHidden" = 0 AND 

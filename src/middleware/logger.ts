@@ -2,6 +2,6 @@ import { Logger } from "../utils/logger";
 import { NextFunction, Request, Response } from "express";
 
 export function loggerMiddleware(req: Request, res: Response, next: NextFunction): void {
-    Logger.info(`Request received: ${req.method} ${req.url}`);
+    Logger.debug(`Request received: ${req.method} ${req.url}`);
     next();
 }

@@ -40,14 +40,13 @@ class Logger {
     private _settings = {
         ERROR: true,
         WARN: true,
-        INFO: false,
+        INFO: true,
         DEBUG: false,
     };
 
     constructor() {
         /* istanbul ignore if */
         if (config.mode === "development") {
-            this._settings.INFO = true;
             this._settings.DEBUG = true;
         } else if (config.mode === "test") {
             this._settings.WARN = false;
