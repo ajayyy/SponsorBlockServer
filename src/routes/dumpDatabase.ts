@@ -83,7 +83,7 @@ function removeOutdatedDumps(exportPath: string): Promise<void> {
             files.forEach(file => {
                 // we only care about files that start with "<tablename>_" and ends with .csv
                 tableNames.forEach(tableName => {
-                    if (file.startsWith(`${tableName}`) && file.endsWith(".csv")) {
+                    if (file.startsWith(`${tableName}_`) && file.endsWith(".csv")) {
                         const filePath = path.join(exportPath, file);
                         tableFiles[tableName].push({
                             file: filePath,
