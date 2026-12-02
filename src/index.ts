@@ -9,12 +9,12 @@ import { connectionPromise } from "./utils/redis";
 async function init() {
     process.on("unhandledRejection", (error: any) => {
         // eslint-disable-next-line no-console
-        console.dir(error?.stack);
+        console.error("Uncaught rejection: ", error?.stack);
     });
 
     process.on("uncaughtExceptions", (error: any) => {
         // eslint-disable-next-line no-console
-        console.dir(error?.stack);
+        console.error("Uncaught exception: ", error?.stack);
     });
 
     try {
