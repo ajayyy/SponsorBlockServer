@@ -63,6 +63,7 @@ import { postCasual } from "./routes/postCasual";
 import { getConfigEndpoint } from "./routes/getConfig";
 import { setConfig } from "./routes/setConfig";
 import { postSkipSegmentSubscribe } from "./routes/postSkipSegmentsSubscribe";
+import { getWrapped } from "./routes/getWrapped";
 
 export function createServer(callback: () => void): Server {
     // Create a service (the app object is just a callback).
@@ -243,6 +244,8 @@ function setupRoutes(router: Router, server: Server) {
     router.post("/api/config", setConfig);
 
     router.post("/api/casual", postCasual);
+
+    router.get("/api/wrap", getWrapped);
 
     /* istanbul ignore next */
     if (config.postgres?.enabled) {
