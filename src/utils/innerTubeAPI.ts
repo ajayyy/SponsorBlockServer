@@ -39,9 +39,10 @@ export async function getFromITube (videoID: string): Promise<innerTubeVideoDeta
             });
 
             if (result.status === 200) {
-                const date = result.data?.microformat?.playerMicroformatRenderer?.publishDate;
+                const publishDate = result.data?.microformat?.playerMicroformatRenderer?.publishDate
+                    ?? result.data?.videoDetails?.date;
                 return {
-                    published: date ? new Date(date).getUTCSeconds() : result.data?.videoDetails?.date,
+                    publishDate,
                     ...(result.data?.videoDetails ?? privateResponse(videoID, result.data?.playabilityStatus?.reason ?? "Bad response"))
                 };
             } else {
