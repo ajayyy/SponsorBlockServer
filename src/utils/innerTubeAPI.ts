@@ -39,7 +39,11 @@ export async function getFromITube (videoID: string): Promise<innerTubeVideoDeta
             });
 
             if (result.status === 200) {
-                return result.data?.videoDetails ?? privateResponse(videoID, result.data?.playabilityStatus?.reason ?? "Bad response");
+                const date = result.data?.microformat?.playerMicroformatRenderer?.publishDate;
+                return {
+                    published: date ? new Date(date).getUTCSeconds() : result.data?.videoDetails?.date,
+                    ...(result.data?.videoDetails ?? privateResponse(videoID, result.data?.playabilityStatus?.reason ?? "Bad response"))
+                };
             } else {
                 return Promise.reject(`Floatie returned non-200 response: ${result.status}`);
             }
