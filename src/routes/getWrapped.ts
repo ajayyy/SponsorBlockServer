@@ -9,13 +9,13 @@ export async function getWrapped(req: Request, res: Response): Promise<void> {
     try {
         const year = req.query?.year;
         const userID = req.query?.userID;
-        if (year !== "2026" || !userID) {
+        if (!year || !["2026", "alltime"].includes(year as string) || !userID) {
             res.status(400).send();
             return;
         }
 
-        const startTime = 1767225600000;
-        const endTime = 1798761600000;
+        const startTime = year === "alltime" ? 0 : 1767225600000;
+        const endTime = year === "alltime" ? Infinity : 1798761600000;
 
         const totalMinutesSaved = (await db.prepare("get", 'SELECT SUM(((CASE WHEN "endTime" - "startTime" > ? THEN ? ELSE "endTime" - "startTime" END) / 60) * "views") as "minutesSaved" FROM "sponsorTimes" WHERE "userID" = ? AND "timeSubmitted" > ? AND "timeSubmitted" < ?', [maxRewardTimePerSegmentInSeconds, maxRewardTimePerSegmentInSeconds, userID, startTime, endTime], { useReplica: true }))
             ?.minutesSaved;
