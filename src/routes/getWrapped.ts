@@ -31,7 +31,10 @@ export async function getWrapped(req: Request, res: Response): Promise<void> {
         const submissionsPerVideo = await db.prepare("all", `SELECT COUNT(*) as count, s."videoID" FROM "sponsorTimes" s RIGHT JOIN "videoInfo" v ON s."videoID" = v."videoID" WHERE "userID" = ? AND "timeSubmitted" > ? AND "timeSubmitted" < ? GROUP BY s."videoID" ORDER BY COUNT(*) DESC LIMIT 10`, [userID, startTime, endTime]);
         const skipsPerVideo = await db.prepare("all", `SELECT SUM("views") as skips, s."videoID" FROM "sponsorTimes" s RIGHT JOIN "videoInfo" v ON s."videoID" = v."videoID" WHERE "userID" = ? AND "timeSubmitted" > ? AND "timeSubmitted" < ? GROUP BY s."videoID" ORDER BY SUM("views") DESC LIMIT 10`, [userID, startTime, endTime]);
 
+        const username = await db.prepare("get", `SELECT "userName" FROM "userNames" WHERE "userID" = ?`, [userID], { useReplica: true });
+
         res.send({
+            username: username?.userName,
             sponsorBlock: {
                 totalMinutesSaved,
                 topSubmissions,
