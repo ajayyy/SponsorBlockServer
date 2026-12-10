@@ -29,5 +29,5 @@ export async function startVideoInfoUpdateJob() {
         Logger.error(`Failed to update video info for ${videoID}. Error: ${e}`);
     }
 
-    setTimeout(() => void startVideoInfoUpdateJob(), sleepTime);
+    setTimeout(() => { startVideoInfoUpdateJob().catch(Logger.error) }, sleepTime);
 }
