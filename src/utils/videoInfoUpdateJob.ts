@@ -14,6 +14,7 @@ export async function startVideoInfoUpdateJob() {
 
             const videoDetails = await getVideoDetails(videoID, true);
             if (videoDetails && videoDetails.published) {
+                Logger.info(`Got video info update for ${videoDetails.authorId ?? videoID}`);
                 if (videoDetails.authorId) {
                     await db.prepare("run", `UPDATE "videoInfo" SET "published" = ? WHERE "channelID" = ?`, [videoDetails.published, videoDetails.authorId]);
                 } else {
