@@ -14,9 +14,9 @@ export async function startVideoInfoUpdateJob() {
 
             const videoDetails = await getVideoDetails(videoID, true);
             if (videoDetails && videoDetails.published) {
-                Logger.info(`Got video info update for ${videoDetails.authorId ?? videoID}`);
+                Logger.info(`Got video info update for ${videoID} (${videoDetails.authorId})`);
                 if (videoDetails.authorId) {
-                    await db.prepare("run", `UPDATE "videoInfo" SET "published" = ? WHERE "channelID" = ?`, [videoDetails.published, videoDetails.authorId]);
+                    await db.prepare("run", `UPDATE "videoInfo" SET "published" = ? WHERE "channelID" = ? OR "videoID" = ?`, [videoDetails.published, videoDetails.authorId, videoID]);
                 } else {
                     await db.prepare("run", `UPDATE "videoInfo" SET "published" = ? WHERE "videoID" = ?`, [videoDetails.published, videoID]);
                 }
