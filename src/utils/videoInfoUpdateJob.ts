@@ -6,8 +6,8 @@ const sleepTime = 2000;
 export async function startVideoInfoUpdateJob() {
     let videoID = "";
     try {
-        const nextJobs = await db.prepare("all", `SELECT s."videoID" FROM "sponsorTimes" s JOIN "videoInfo" v ON s."videoID" = v."videoID" WHERE "timeSubmitted" > 1767225600000 AND published = 0 ORDER BY views DESC LIMIT 20`, []);
-        const nextJob = nextJobs.length > 0 ? nextJobs[Math.floor(Math.random() * nextJobs.length)] : null;
+        const nextJobs = await db.prepare("all", `SELECT s."videoID" FROM "sponsorTimes" s JOIN "videoInfo" v ON s."videoID" = v."videoID" WHERE "timeSubmitted" > 1767225600000 AND published = 0 AND views > 1000 ORDER BY RANDOM() LIMIT 20`, []);
+        const nextJob = nextJobs.length > 0 ? nextJobs[0] : null;
 
         if (nextJob?.videoID) {
             videoID = nextJob?.videoID;
