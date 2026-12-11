@@ -22,6 +22,8 @@ export async function startVideoInfoUpdateJob() {
                 if (videoDetails.title) {
                     await db.prepare("run", `UPDATE "videoInfo" SET "title" = ? WHERE "videoID" = ?`, [videoDetails.title, videoID]);
                 }
+            } else {
+                Logger.info(`Failed to get video info update for ${videoID}`);
             }
         } else {
             // No more to fix
