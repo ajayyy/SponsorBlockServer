@@ -5,7 +5,6 @@ import { Logger } from "./utils/logger";
 import { startAllCrons } from "./cronjob";
 import { getCommit } from "./utils/getCommit";
 import { connectionPromise } from "./utils/redis";
-import { startVideoInfoUpdateJob } from "./utils/videoInfoUpdateJob";
 
 async function init() {
     process.on("unhandledRejection", (error: any) => {
@@ -38,8 +37,6 @@ async function init() {
         // ignite cron job after server created
         startAllCrons();
     }).setTimeout(15000);
-
-    void startVideoInfoUpdateJob();
 }
 
 init().catch((err) => Logger.error(`Index.js: ${err}`));
