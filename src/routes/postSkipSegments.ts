@@ -175,7 +175,7 @@ async function checkUserActiveWarning(userID: HashedUserID): Promise<CheckResult
     if (warning != null) {
         const defaultMessage = "Submission rejected due to a tip from a moderator. This means that we noticed you were making some common mistakes"
                                 + " that are not malicious, and we just want to clarify the rules. "
-                                + "Could you please send a message in discord.gg/SponsorBlock or matrix.to/#/#sponsor:ajay.app so we can further help you? "
+                                + "Could you please send a message in discord.gg/SponsorBlock or matrix.to/#/%23sponsorblock%3Abridge.sponsorblock.org so we can further help you? "
                                 + `Your userID is ${userID}.`;
 
         return {
@@ -289,7 +289,7 @@ async function checkEachSegmentValid(rawIP: IPAddress, paramUserID: UserID, user
                     `You may need to refresh if you don't see the segments.\n` +
                     `${(segments[i].category === "sponsor" ? "\nMaybe the segment you are submitting is a different category that you have not enabled and is not a sponsor. " +
                     "Categories that aren't sponsor, such as self-promotion can be enabled in the options.\n" : "")}` +
-                    `\nIf you believe this is incorrect, please contact someone on chat.sponsor.ajay.app, discord.gg/SponsorBlock or matrix.to/#/#sponsor:ajay.app`
+                    `\nIf you believe this is incorrect, please contact someone on chat.sponsor.ajay.app, discord.gg/SponsorBlock or matrix.to/#/%23sponsorblock%3Abridge.sponsorblock.org`
             };
         }
 
