@@ -48,7 +48,7 @@ describe("postSkipSegments Warnings", () => {
         const reason = "Reason01";
         const expected = "Submission rejected due to a tip from a moderator. This means that we noticed you were making some common mistakes"
         + " that are not malicious, and we just want to clarify the rules. "
-        + "Could you please send a message in discord.gg/SponsorBlock or matrix.to/#/#sponsor:ajay.app so we can further help you? "
+        + "Could you please send a message in discord.gg/SponsorBlock or matrix.to/#/%23sponsorblock%3Abridge.sponsorblock.org so we can further help you? "
         + `Your userID is ${users.u01.public}.\n\nTip message: '${reason}'`;
 
         assert.strictEqual(errorMessage, expected);
@@ -80,7 +80,7 @@ describe("postSkipSegments Warnings", () => {
         const reason = "Reason03";
         const expected = "Submission rejected due to a tip from a moderator. This means that we noticed you were making some common mistakes"
         + " that are not malicious, and we just want to clarify the rules. "
-        + "Could you please send a message in discord.gg/SponsorBlock or matrix.to/#/#sponsor:ajay.app so we can further help you? "
+        + "Could you please send a message in discord.gg/SponsorBlock or matrix.to/#/%23sponsorblock%3Abridge.sponsorblock.org so we can further help you? "
         + `Your userID is ${users.u03.public}.\n\nTip message: '${reason}'`;
 
         assert.strictEqual(errorMessage, expected);
@@ -99,7 +99,7 @@ describe("postSkipSegments Warnings", () => {
         const errorMessage = res.data;
         const expected = "Submission rejected due to a tip from a moderator. This means that we noticed you were making some common mistakes"
         + " that are not malicious, and we just want to clarify the rules. "
-        + "Could you please send a message in discord.gg/SponsorBlock or matrix.to/#/#sponsor:ajay.app so we can further help you? "
+        + "Could you please send a message in discord.gg/SponsorBlock or matrix.to/#/%23sponsorblock%3Abridge.sponsorblock.org so we can further help you? "
         + `Your userID is ${users.u04.public}.`;
         assert.strictEqual(errorMessage, expected);
     });
