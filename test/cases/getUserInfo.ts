@@ -197,9 +197,9 @@ describe("getUserInfo", () => {
         })
     );
 
-    it("Should not return shadowhidden segments of not-banned user", () =>
+    it("Should count shadowhidden segments of not-banned user", () =>
         checkValues(users["n-6"], {
-            segmentCount: 0,
+            segmentCount: 1,
             banned: false
         })
     );
@@ -244,10 +244,11 @@ describe("getUserInfo", () => {
             ...defaultUserInfo,
             userName: user.info.username,
             userID: user.pubID,
-            minutesSaved: 5,
-            viewCount: 30,
+            // all 5 segments are counted: 10 seconds and 10 views each
+            minutesSaved: (10 / 60) * 10 * 5,
+            viewCount: 50,
             ignoredViewCount: 20,
-            segmentCount: 3,
+            segmentCount: 5,
             ignoredSegmentCount: 2,
             reputation: -1.5,
             lastSegmentID: user.info.last,

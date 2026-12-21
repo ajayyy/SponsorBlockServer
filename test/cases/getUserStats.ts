@@ -166,15 +166,15 @@ describe("getUserStats", () => {
             .catch(err => done(err));
     });
 
-    it("Should not return stats for banned segments", (done) => {
+    it("Should return stats for shadowhidden segments of not-banned user", (done) => {
         client.get(endpoint, { params: { userID: userFourPrivateID } })
             .then(res => {
                 assert.strictEqual(res.status, 200);
                 const expected = {
                     userID: userFourPublicID,
                     overallStats: {
-                        minutesSaved: 1,
-                        segmentCount: 1
+                        minutesSaved: 2,
+                        segmentCount: 2
                     }
                 };
                 assert.ok(partialDeepEquals(res.data, expected));

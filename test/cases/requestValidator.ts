@@ -21,7 +21,7 @@ describe("Request validator", () => {
         });
 
         it("simple expected match", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     userID: "asdfg",
                 }),
@@ -29,7 +29,7 @@ describe("Request validator", () => {
             );
         });
         it("case insensitive match", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     userID: "asDfg",
                 }),
@@ -37,7 +37,7 @@ describe("Request validator", () => {
             );
         });
         it("simple expected no match", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     userID: "125aaa",
                 }),
@@ -45,7 +45,7 @@ describe("Request validator", () => {
             );
         });
         it("missing field - no match", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     userAgent: "Mozilla/5.0",
                 }),
@@ -69,7 +69,7 @@ describe("Request validator", () => {
         });
 
         it("simple expected match", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     userID: "asdfg",
                 }),
@@ -77,7 +77,7 @@ describe("Request validator", () => {
             );
         });
         it("different casing", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     userID: "asDfg",
                 }),
@@ -85,7 +85,7 @@ describe("Request validator", () => {
             );
         });
         it("extra field match", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     userID: "asdfg",
                     userAgent: "Mozilla/5.0",
@@ -94,7 +94,7 @@ describe("Request validator", () => {
             );
         });
         it("simple expected no match", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     userID: "125aaa",
                 }),
@@ -102,7 +102,7 @@ describe("Request validator", () => {
             );
         });
         it("missing field - no match", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     userAgent: "Mozilla/5.0",
                 }),
@@ -126,7 +126,7 @@ describe("Request validator", () => {
         });
 
         it("simple expected match", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     userID: "asdfg",
                     userAgent: "Mozilla/5.0 Chromeium/213.7",
@@ -135,7 +135,7 @@ describe("Request validator", () => {
             );
         });
         it("only matching one pattern - fail #1", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     userID: "asDfg",
                     userAgent: "Mozilla/5.0 Chromeium/213.7",
@@ -144,7 +144,7 @@ describe("Request validator", () => {
             );
         });
         it("only matching one pattern - fail #2", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     userID: "asdfg",
                     userAgent: "ReVanced/20.07.39",
@@ -153,7 +153,7 @@ describe("Request validator", () => {
             );
         });
         it("missing one of the fields - fail #1", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     userID: "asdfg",
                 }),
@@ -161,7 +161,7 @@ describe("Request validator", () => {
             );
         });
         it("missing one of the fields - fail #2", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     userAgent: "Mozilla/5.0 Chromeium/213.7",
                 }),
@@ -169,7 +169,7 @@ describe("Request validator", () => {
             );
         });
         it("missing all fields - fail", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     videoDuration: 21.37,
                 }),
@@ -192,7 +192,7 @@ describe("Request validator", () => {
         });
 
         it("simple expected match", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     segments: [
                         {
@@ -207,7 +207,7 @@ describe("Request validator", () => {
             );
         });
         it("match on one of multiple segments", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     segments: [
                         {
@@ -228,7 +228,7 @@ describe("Request validator", () => {
             );
         });
         it("match on one of multiple segments with other missing field", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     segments: [
                         {
@@ -248,7 +248,7 @@ describe("Request validator", () => {
             );
         });
         it("no match with one segment", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     segments: [
                         {
@@ -263,7 +263,7 @@ describe("Request validator", () => {
             );
         });
         it("no match with multiple segments", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     segments: [
                         {
@@ -284,7 +284,7 @@ describe("Request validator", () => {
             );
         });
         it("one segment missing field", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     segments: [
                         {
@@ -298,7 +298,7 @@ describe("Request validator", () => {
             );
         });
         it("multiple segments missing field", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     segments: [
                         {
@@ -317,7 +317,7 @@ describe("Request validator", () => {
             );
         });
         it("zero segments", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     segments: [],
                 }),
@@ -325,7 +325,7 @@ describe("Request validator", () => {
             );
         });
         it("missing segments", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     userAgent: "Mozilla/5.0",
                 }),
@@ -349,7 +349,7 @@ describe("Request validator", () => {
         });
 
         it("simple expected match", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     segments: [
                         {
@@ -364,7 +364,7 @@ describe("Request validator", () => {
             );
         });
         it("match on one of multiple segments", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     segments: [
                         {
@@ -385,7 +385,7 @@ describe("Request validator", () => {
             );
         });
         it("match on one of multiple segments with other missing field", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     segments: [
                         {
@@ -405,7 +405,7 @@ describe("Request validator", () => {
             );
         });
         it("no match with one segment #1", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     segments: [
                         {
@@ -420,7 +420,7 @@ describe("Request validator", () => {
             );
         });
         it("no match with one segment #2", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     segments: [
                         {
@@ -435,7 +435,7 @@ describe("Request validator", () => {
             );
         });
         it("no match with one segment #2", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     segments: [
                         {
@@ -450,7 +450,7 @@ describe("Request validator", () => {
             );
         });
         it("no match with multiple segments", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     segments: [
                         {
@@ -471,7 +471,7 @@ describe("Request validator", () => {
             );
         });
         it("no match with multiple segments with partial matches", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     segments: [
                         {
@@ -492,7 +492,7 @@ describe("Request validator", () => {
             );
         });
         it("one segment missing field", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     segments: [
                         {
@@ -506,7 +506,7 @@ describe("Request validator", () => {
             );
         });
         it("multiple segments missing field", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     segments: [
                         {
@@ -525,7 +525,7 @@ describe("Request validator", () => {
             );
         });
         it("zero segments", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     segments: [],
                 }),
@@ -533,7 +533,7 @@ describe("Request validator", () => {
             );
         });
         it("missing segments", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     userAgent: "Mozilla/5.0",
                 }),
@@ -556,7 +556,7 @@ describe("Request validator", () => {
         });
 
         it("simple expected match", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     dearrow: {
                         downvote: true,
@@ -566,7 +566,7 @@ describe("Request validator", () => {
             );
         });
         it("simple expected no match", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     dearrow: {
                         downvote: false,
@@ -576,7 +576,7 @@ describe("Request validator", () => {
             );
         });
         it("missing field - no match", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     userAgent: "Mozilla/5.0",
                 }),
@@ -600,7 +600,7 @@ describe("Request validator", () => {
         });
 
         it("simple expected match", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     dearrow: {
                         downvote: false,
@@ -614,7 +614,7 @@ describe("Request validator", () => {
             );
         });
         it("simple expected no match", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     dearrow: {
                         downvote: false,
@@ -628,7 +628,7 @@ describe("Request validator", () => {
             );
         });
         it("partial match #1", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     dearrow: {
                         downvote: false,
@@ -642,7 +642,7 @@ describe("Request validator", () => {
             );
         });
         it("partial match #2", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     dearrow: {
                         downvote: false,
@@ -656,7 +656,7 @@ describe("Request validator", () => {
             );
         });
         it("missing field - no match #1", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     userAgent: "Mozilla/5.0",
                 }),
@@ -664,7 +664,7 @@ describe("Request validator", () => {
             );
         });
         it("missing field - no match #2", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     dearrow: {
                         downvote: false,
@@ -674,7 +674,7 @@ describe("Request validator", () => {
             );
         });
         it("missing field - no match #3", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     dearrow: {
                         downvote: false,
@@ -705,7 +705,7 @@ describe("Request validator", () => {
         });
 
         it("matches both", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     dearrow: {
                         downvote: false,
@@ -719,7 +719,7 @@ describe("Request validator", () => {
             );
         });
         it("matches 1", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     dearrow: {
                         downvote: false,
@@ -733,7 +733,7 @@ describe("Request validator", () => {
             );
         });
         it("matches 2", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     dearrow: {
                         downvote: false,
@@ -747,7 +747,7 @@ describe("Request validator", () => {
             );
         });
         it("no match", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     dearrow: {
                         downvote: false,
@@ -761,7 +761,7 @@ describe("Request validator", () => {
             );
         });
         it("missing both fields #1", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     userAgent: "Mozilla/5.0",
                 }),
@@ -769,7 +769,7 @@ describe("Request validator", () => {
             );
         });
         it("missing both fields #2", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     dearrow: {
                         downvote: false,
@@ -779,7 +779,7 @@ describe("Request validator", () => {
             );
         });
         it("missing both fields #3", () => {
-            assert.equal(
+            assert.deepStrictEqual(
                 compiledRuleset({
                     dearrow: {
                         downvote: false,
